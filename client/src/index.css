@@ -1,0 +1,329 @@
+@import './carbon-theme.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Prompt covers Latin and Thai */
+* {
+  font-family: 'Prompt', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+code, pre, kbd, samp, .font-mono, .font-mono * {
+  font-family: 'IBM Plex Mono', Menlo, Consolas, monospace !important;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 220 99% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0px;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  /* Carbon type scale: 16px root, so text-sm = 14px body and text-xs = 12px labels.
+     (Was 14px for density; raised to match Carbon legibility.) */
+  html {
+    font-size: 16px;
+  }
+  /* One focus style for every text field: a blue border with a soft halo.
+     Without this the browser's own outline was drawn on top of each field's
+     ring (two rings, often in different colours). */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    outline: none;
+  }
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):focus,
+  select:focus,
+  textarea:focus {
+    outline: none !important;
+    /* Carbon focus: 2px inset interactive-blue outline */
+    border-color: #0f62fe !important;
+    box-shadow: inset 0 0 0 1px #0f62fe !important;
+  }
+  /* Carbon buttons / links: 2px focus ring, no rounded glow */
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid #0f62fe;
+    outline-offset: -2px;
+  }
+  body {
+    background: rgb(var(--c-gray-50));
+    color: rgb(var(--c-gray-900));
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Grid background pattern */
+.grid-pattern {
+  background-image: radial-gradient(circle, #94a3b8 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Connection line animation */
+@keyframes dash {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+.connection-line-animated {
+  animation: dash 1s linear infinite;
+}
+
+/* Connection line styles */
+.connection-line-group:hover .connection-line-animated {
+  stroke: #0f62fe;
+  stroke-width: 3;
+}
+
+/* Handle hover effects */
+.handle-hover:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 3px rgba(15, 98, 254, 0.3);
+}
+
+/* Node drag preview */
+.dragging {
+  opacity: 0.8;
+  cursor: grabbing !important;
+}
+
+/* Node selection glow */
+.node-selected {
+  box-shadow: 0 0 0 2px #0f62fe, 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Method Badges */
+.method-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.method-get {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.method-post {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.method-put {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.method-delete {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Flow Type Card Hover Effects */
+.flow-type-card {
+  transition: all 0.3s;
+}
+
+.flow-type-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.flow-type-card.selected {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* Endpoint Row Hover */
+.endpoint-row:hover {
+  background: #f8fafc;
+}
+
+/* Font Awesome fallback for systems without the font */
+.fas {
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1;
+}
+
+/* Primary Button */
+.btn-primary {
+  @apply inline-flex items-center h-9 px-3.5 border border-transparent text-[14px] font-medium rounded-lg shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500;
+}
+
+.btn-primary:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* ---- Carbon g100 (dark) overrides for literal colours used in components ---- */
+:root[data-theme='dark'] .bg-white { background-color: rgb(var(--c-layer) / var(--tw-bg-opacity, 1)); }
+:root[data-theme='dark'] .text-black { color: #f4f4f4; }
+:root[data-theme='dark'] .border-white { border-color: #393939; }
+:root[data-theme='dark'] .ring-white { --tw-ring-color: #161616; }
+:root[data-theme='dark'] .from-white { --tw-gradient-from: #262626 var(--tw-gradient-from-position); }
+:root[data-theme='dark'] input:not([type='checkbox']):not([type='radio']):not([type='range']),
+:root[data-theme='dark'] select,
+:root[data-theme='dark'] textarea {
+  background-color: #262626;
+  color: #f4f4f4;
+}
+:root[data-theme='dark'] ::placeholder { color: #6f6f6f; }
+:root[data-theme='dark'] ::-webkit-scrollbar-track { background: #161616; }
+:root[data-theme='dark'] ::-webkit-scrollbar-thumb { background: #393939; }
+:root[data-theme='dark'] {
+  --background: 0 0% 9%;
+  --foreground: 0 0% 96%;
+  --card: 0 0% 15%;
+  --card-foreground: 0 0% 96%;
+  --popover: 0 0% 15%;
+  --popover-foreground: 0 0% 96%;
+  --secondary: 0 0% 22%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 0 0% 22%;
+  --muted-foreground: 0 0% 66%;
+  --accent: 0 0% 22%;
+  --accent-foreground: 0 0% 96%;
+  --border: 0 0% 22%;
+  --input: 0 0% 22%;
+}
+
+/* Shell + canvas tokens (light = Carbon g10, dark = Carbon g100) */
+:root {
+  --canvas-grid: #e0e0e0; --canvas-dot: #c6c6c6;
+}
+:root[data-theme='dark'] {
+  --canvas-grid: #262626; --canvas-dot: #393939;
+}
+/* Charts: grid and axis lines follow the theme */
+:root[data-theme='dark'] .recharts-cartesian-grid line { stroke: #393939; }
+:root[data-theme='dark'] .recharts-cartesian-axis-line,
+:root[data-theme='dark'] .recharts-cartesian-axis-tick-line { stroke: #525252; }
+:root[data-theme='dark'] .recharts-text { fill: #a8a8a8; }
+
+/* Dark theme: modal backdrops stay dark (gray-900 flips to a light shade in g100) */
+:root[data-theme='dark'] .bg-gray-900\/50,
+:root[data-theme='dark'] .bg-gray-900\/30,
+:root[data-theme='dark'] .bg-gray-900\/20,
+:root[data-theme='dark'] .bg-slate-900\/40 { background-color: rgb(0 0 0 / 0.6); }
+/* Dark surfaces with white text (tooltips, chips) keep a dark fill */
+:root[data-theme='dark'] .bg-gray-900.text-white,
+:root[data-theme='dark'] .bg-gray-800.text-white,
+:root[data-theme='dark'] .bg-slate-900.text-white,
+:root[data-theme='dark'] .bg-slate-800.text-white { background-color: #393939; }
+
+/* Solid neutral fills that carry white text/icons (node headers, avatars, chips)
+   keep a mid-dark grey in dark mode instead of flipping to a light grey. */
+:root[data-theme='dark'] .bg-gray-400:has(> .text-white),
+:root[data-theme='dark'] .bg-gray-500:has(> .text-white),
+:root[data-theme='dark'] .bg-gray-600:has(> .text-white),
+:root[data-theme='dark'] .bg-gray-400.text-white,
+:root[data-theme='dark'] .bg-gray-500.text-white,
+:root[data-theme='dark'] .bg-gray-600.text-white { background-color: #525252; }
+
+/* Flow canvas node cards */
+:root { --canvas-node: #ffffff; --canvas-node-text: #161616; --canvas-node-muted: #6f6f6f; --canvas-node-line: #e0e0e0; --canvas-port: #8d8d8d; }
+:root[data-theme='dark'] { --canvas-node: #262626; --canvas-node-text: #f4f4f4; --canvas-node-muted: #a8a8a8; --canvas-node-line: #393939; --canvas-port: #8d8d8d; }
+
+/* Dividers that remain are softer */
+.border-gray-200, .border-gray-100, .border-slate-200, .border-slate-100 { border-color: #e8e8e8; }
+:root[data-theme='dark'] .border-gray-200,
+:root[data-theme='dark'] .border-gray-100,
+:root[data-theme='dark'] .border-slate-200,
+:root[data-theme='dark'] .border-slate-100 { border-color: #2e2e2e; }
+
+main button.bg-blue-600, main a.bg-blue-600 { white-space: nowrap; }
+
+
+/* Carbon buttons keep the app's leading/trailing icon slots */
+.app-btn.cds--btn { gap: 0.5rem; align-items: center; padding-inline-end: 1rem; }
+.app-btn--full.cds--btn { inline-size: 100%; max-inline-size: none; justify-content: center; }
+.app-btn__icon { display: inline-flex; }
+.app-btn__icon svg { width: 16px; height: 16px; }
+.app-btn__loading { min-block-size: auto; }
+
+/* Modal body: callers render their own forms and footer buttons */
+.app-modal__body.cds--modal-content { padding-inline-end: 1rem; margin-block-end: 1rem; }
+
+/* lucide icons are stroke-only; Carbon fills every svg inside buttons */
+.cds--btn svg.lucide, .cds--btn .lucide, .cds--header svg.lucide, .cds--side-nav svg.lucide { fill: none; }
+
+/* Tiles that used to be white cards: keep the page's own padding/layout */
+.cds--tile.app-tile { min-block-size: 0; }
+
+/* Compact Carbon button with a trailing icon: Carbon reserves 4rem for it */
+.cds--btn.app-btn-compact { padding-inline-end: 2.75rem; max-inline-size: none; }
+.cds--btn.app-btn-compact .cds--btn__icon { inset-inline-end: 0.75rem; position: absolute; }
+
+/* File Explorer navigation: Carbon tree-view rows */
+.fe-nav-row { transition: background-color 110ms; }
+.fe-nav-row:hover { background-color: var(--cds-layer-hover-01, #e8e8e8); }
+.fe-nav-row--on, .fe-nav-row--on:hover { background-color: var(--cds-layer-selected-01, #e0e0e0); }
+
